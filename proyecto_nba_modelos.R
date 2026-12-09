@@ -21,7 +21,7 @@ library(glmnet)
 library(leaps)
 library(splines)
 library(boot)
-
+if (!interactive()) pdf(NULL)
 
 ## ------------------------------------------------------------------------
 ## 0. Preparación de los datos
