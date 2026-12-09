@@ -123,29 +123,17 @@ El código lee los datos con la ruta relativa `data/nba_2022-23_all_stats_with_s
 
 ## Funcionamiento
 
-**Entrada:** `data/nba_2022-23_all_stats_with_salary.csv`, con una fila por jugador.
-**Variable respuesta:** `log(Salary)`.
-**Salida:** tablas en la terminal y gráficas en `Rplots.pdf`.
+El código lee `data/nba_2022-23_all_stats_with_salary.csv`, modela `log(Salary)` y se ejecuta en orden de principio a fin.
 
-El script es lineal: las secciones se ejecutan en orden y cada una usa los objetos creados por las anteriores.
+| Sección | Qué hace |
+|---|---|
+| 0. Preparación | Limpia los datos: 405 jugadores con 10 o más partidos y 42 variables |
+| 1 y 1b. Exploración y PCA | Revisa la distribución del salario y qué variables repiten información |
+| 2 y 3. Regresión | Regresión simple y múltiple, variables dummy, interacción y revisión de supuestos |
+| 4. Edad | Modela el efecto de la edad con polinomios y splines |
+| 5. Selección de variables | Elige las variables con mejor subconjunto, BIC, Cp y validación cruzada |
+| 6. Regularización | Ajusta Ridge, Lasso y Lasso adaptativo |
+| 7. Comparación | Compara el error de prueba de todos los modelos |
+| 8. Modelo final | Interpreta el mejor modelo y revisa su diagnóstico |
 
-```
-datos → 0. limpieza → 1–3. exploración y supuestos → 4–5c. forma del modelo y variables
-      → 6. regularización → 6b–7. comparación sin fuga → 8. modelo final
-```
-
-| Sección | Qué hace | Resultado que muestra |
-|---|---|---|
-| 0. Preparación de los datos | Deja 405 jugadores con 10 o más partidos, simplifica posiciones híbridas (`PG-SG` → `PG`), pone en 0 los porcentajes sin intentos, quita variables redundantes y crea `logSal = log(Salary)` | Dimensiones y jugadores por posición |
-| 1. Exploración | Distribución del salario y correlaciones con `log(Salary)` | Histogramas del salario y de su logaritmo |
-| 1b. Componentes principales | PCA con matriz de correlación, cargas de las componentes y su correlación con el salario | Diagrama de sedimentación; CP1 contra `log(Salary)` |
-| 2. Regresión | Regresión simple y múltiple, posición como variables dummy (prueba F con `anova`) e interacción puntos × edad | Coeficientes, p-valores y R² |
-| 3. Varianza de los residuos | Compara residuos con el salario en dólares y en logaritmo; prueba mínimos cuadrados ponderados | Residuos contra valores ajustados |
-| 4. Edad no lineal | Elige el grado del polinomio en la edad con validación cruzada de 10 particiones; ajusta un spline cúbico | Error por grado; curva del spline |
-| 5 y 5b. Selección de variables | Selección hacia adelante y atrás, y mejor subconjunto sobre 20 candidatas, con BIC, Cp, R² ajustado y validación cruzada | Criterios y error por número de variables |
-| 5c. Validación cruzada | Compara fórmulas candidatas con LOO y con 10 particiones | Tabla de errores; error LOO por grado |
-| 6. Regularización | Divide los datos 50/50 en entrenamiento y prueba; ajusta Ridge, Lasso y Lasso adaptativo con λ elegido por validación cruzada | Error de validación y trayectoria de coeficientes de Lasso |
-| 7. Comparación | Repite la selección de variables solo con el entrenamiento (sin fuga de información) y compara el error de prueba de todos los modelos | Tabla de MSE y R² de prueba; gráfica de barras |
-| 8. Modelo final | Ajusta `lm(logSal ~ poly(Age, 3) + MP + USG. + BLK)` con todos los jugadores | Coeficientes, diagnóstico (`plot`) y efecto de la edad |
-
-Las semillas `set.seed(1)` (partición y pliegues) y `set.seed(17)` (validación cruzada con `cv.glm`) hacen que cada ejecución dé exactamente los mismos resultados.
+Las semillas (`set.seed`) hacen que cada ejecución dé los mismos resultados.
