@@ -101,6 +101,13 @@ La ejecución terminó bien si las últimas líneas de la salida son:
 
 Es decir, la edad con el salario predicho más alto y el rango del salario predicho en millones de dólares.
 
+### Consultar los resultados en el notebook (sin ejecutar)
+
+`proyecto_nba_modelos.ipynb` contiene el mismo código ya ejecutado, con todas sus tablas y gráficas. Para leerlo:
+
+- **En GitHub:** da clic en `proyecto_nba_modelos.ipynb` en la lista de archivos del repositorio; GitHub lo muestra completo en el navegador. Si la vista no carga, ábrelo en [nbviewer](https://nbviewer.org/github/mariferhs/nba-salarios-2022-23/blob/main/proyecto_nba_modelos.ipynb).
+- **En computadora:** ábrelo con Jupyter (`jupyter notebook proyecto_nba_modelos.ipynb`) o con VS Code (extensión *Jupyter*). Para leerlo no hace falta ejecutarlo; para volver a ejecutarlo se necesita el kernel de R (`IRkernel`).
+
 ### Importante: ejecutar desde la carpeta del repositorio
 
 El código lee los datos con la ruta relativa `data/nba_2022-23_all_stats_with_salary.csv`, así que la terminal debe estar dentro de la carpeta del repositorio al ejecutar `Rscript`. Si los datos están en otro lugar, cambia la variable `ruta` al inicio de la sección 0 del código.
@@ -138,7 +145,7 @@ datos → 0. limpieza → 1–3. exploración y supuestos → 4–5c. forma del 
 | 5 y 5b. Selección de variables | Selección hacia adelante y atrás, y mejor subconjunto sobre 20 candidatas, con BIC, Cp, R² ajustado y validación cruzada | Criterios y error por número de variables |
 | 5c. Validación cruzada | Compara fórmulas candidatas con LOO y con 10 particiones | Tabla de errores; error LOO por grado |
 | 6. Regularización | Divide los datos 50/50 en entrenamiento y prueba; ajusta Ridge, Lasso y Lasso adaptativo con λ elegido por validación cruzada | Error de validación y trayectoria de coeficientes de Lasso |
-| 6b y 7. Comparación | Repite la selección de variables solo con el entrenamiento (sin fuga de información) y compara el error de prueba de todos los modelos | Tabla de MSE y R² de prueba; gráfica de barras |
+| 7. Comparación | Repite la selección de variables solo con el entrenamiento (sin fuga de información) y compara el error de prueba de todos los modelos | Tabla de MSE y R² de prueba; gráfica de barras |
 | 8. Modelo final | Ajusta `lm(logSal ~ poly(Age, 3) + MP + USG. + BLK)` con todos los jugadores | Coeficientes, diagnóstico (`plot`) y efecto de la edad |
 
 Las semillas `set.seed(1)` (partición y pliegues) y `set.seed(17)` (validación cruzada con `cv.glm`) hacen que cada ejecución dé exactamente los mismos resultados.
